@@ -1,0 +1,177 @@
+import { useState } from 'react'
+import { CircleAlert, CircleCheck, Download, Image, LoaderCircle, PlugZap } from 'lucide-react'
+import { useConnection } from '../ai/connection'
+import { localProvider } from '../ai/providers/local'
+import { AiError } from '../ai/providers/types'
+import { useSpeaker } from '../ai/tts'
+import { CheckRow, useChecklist } from '../components/Checklist'
+import { ModelStates } from '../components/ConnectionBadge'
+import { Button, CopyCommand, External, LinkButton, Note, PageHeader } from '../components/ui'
+import { LOCAL_MODELS } from '../config/models'
+import { LOCAL_SERVER_ZIP } from '../config/site'
+import { ko, type SetupItem } from '../i18n/ko'
+import { isChromium } from '../lib/pcCheck'
+
+const t = ko.setup
+const fill = (s: string) => s.replaceAll('{chatModel}', LOCAL_MODELS.chat.id)
+
+function ConnectCheck({ onOk }: { onOk: () => void }) {
+  const { status, connect } = useConnection()
+  return (
+    <div className="space-y-4">
+      {!isChromium(navigator.userAgent) && (
+        <Note tone="warn" icon={CircleAlert}>
+          {ko.connection.unsupported}
+        </Note>
+      )}
+      <Button icon={PlugZap} disabled={status === 'checking'} onClick={() => void connect().then((ok) => ok && onOk())}>
+        {t.check}
+      </Button>
+      {status === 'checking' && (
+        <Note icon={LoaderCircle} live>
+          {t.checking}
+        </Note>
+      )}
+      {status === 'lost' && (
+        <Note tone="stop" icon={CircleAlert} live>
+          {ko.connection.lost}
+        </Note>
+      )}
+      {status === 'connected' && <ModelStates />}
+    </div>
+  )
+}
+
+function FirstChat({ onOk }: { onOk: () => void }) {
+  const { ready } = useConnection()
+  const speaker = useSpeaker()
+  const [state, setState] = useState<'idle' | 'busy' | 'ok' | 'offline' | 'model-missing' | 'failed'>('idle')
+  const [reply, setReply] = useState('')
+  const run = async () => {
+    setState('busy')
+    setReply('')
+    try {
+      const text = await localProvider.chat([{ role: 'user', content: t.testPrompt }], { mode: 'roleplay', onToken: setReply })
+      setReply(text)
+      setState('ok')
+      onOk()
+      void speaker.play(text)
+    } catch (e) {
+      setState(e instanceof AiError && (e.code === 'offline' || e.code === 'model-missing') ? e.code : 'failed')
+    }
+  }
+  return (
+    <div className="space-y-4">
+      <Button disabled={!ready.chat || state === 'busy'} onClick={run}>
+        {t.test}
+      </Button>
+      {!ready.chat && <p className="text-soft">{t.testNeed}</p>}
+      {state === 'busy' && !reply && (
+        <Note icon={LoaderCircle} live>
+          {t.testing}
+        </Note>
+      )}
+      {reply && (
+        <p className="en text-xl" lang="en">
+          {reply}
+        </p>
+      )}
+      {state === 'ok' && (
+        <Note tone="ok" icon={CircleCheck} live>
+          <p>{t.testOk}</p>
+          <LinkButton to="/practice/talk" className="mt-3">
+            {t.goTalk}
+          </LinkButton>
+        </Note>
+      )}
+      {(state === 'offline' || state === 'model-missing' || state === 'failed') && (
+        <Note tone="stop" icon={CircleAlert} live>
+          {state === 'offline' ? ko.connection.lost : state === 'model-missing' ? ko.connection.detail['model-not-pulled'] : ko.connection.detail['ollama-not-running']}
+        </Note>
+      )}
+    </div>
+  )
+}
+
+export function Setup() {
+  const { done, toggle, failed } = useChecklist()
+  const idOf = (i: SetupItem) => `setup-${i.id}`
+  const count = t.items.filter((i) => done.has(idOf(i))).length
+  return (
+    <>
+      <PageHeader title={t.title} lead={t.lead}>
+        <p className="mt-4 text-soft">{t.windows}</p>
+        <div className="mt-4 max-w-md">
+          <p className="font-semibold" aria-live="polite">
+            {t.progress(count, t.items.length)}
+          </p>
+          <div aria-hidden className="mt-2 flex gap-1">
+            {t.items.map((i) => (
+              <div key={i.id} className={`h-3 flex-1 rounded-full ${done.has(idOf(i)) ? 'bg-ok' : 'bg-line'}`} />
+            ))}
+          </div>
+        </div>
+      </PageHeader>
+      {failed && (
+        <Note tone="stop" icon={CircleAlert} live>
+          {ko.common.checklistFailed}
+        </Note>
+      )}
+      <ol className="space-y-5">
+        {t.items.map((item, n) => (
+          <li key={item.id} className="card p-5 sm:p-7">
+            <h2 className="text-xl">
+              {n + 1}. {item.title}
+            </h2>
+            <div className="mt-3 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
+              <div className="min-w-0 space-y-4">
+                {item.body.map((b) => (
+                  <p key={b}>{fill(b)}</p>
+                ))}
+                {item.link && (
+                  <External href={item.link.url} button>
+                    {item.link.label}
+                  </External>
+                )}
+                {item.commands?.map((c) => <CopyCommand key={c} command={fill(c)} />)}
+                {item.download && (
+                  <a href={LOCAL_SERVER_ZIP} download className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-gold-bright px-5 py-2 font-semibold hover:bg-[#e3aa18]">
+                    <Download size={20} aria-hidden />
+                    {t.download}
+                  </a>
+                )}
+                {item.connect && <ConnectCheck onOk={() => void toggle(idOf(item), true)} />}
+                {item.test && <FirstChat onOk={() => void toggle(idOf(item), true)} />}
+                <p>
+                  <b>{t.verify}</b>
+                  <br />
+                  {fill(item.verify)}
+                </p>
+                <details className="rounded-xl border border-line px-4 py-2">
+                  <summary className="min-h-11 content-center font-semibold">{t.trouble}</summary>
+                  <p className="pb-2">{item.trouble}</p>
+                </details>
+              </div>
+              {/* 운영자가 실제 화면을 찍어 넣을 자리 */}
+              {item.shotSrc ? (
+                <img src={item.shotSrc} alt={item.shot} loading="lazy" className="w-full self-start rounded-xl border border-line" />
+              ) : (
+                <figure className="grid min-h-40 content-center justify-items-center gap-2 self-start rounded-xl border-2 border-dashed border-line p-4 text-center text-[0.95rem] text-soft">
+                  <Image size={28} aria-hidden />
+                  <figcaption>
+                    {t.shot}
+                    <br />
+                    {item.shot}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+            <div className="mt-4 border-t border-line pt-3">
+              <CheckRow id={idOf(item)} text={t.done} done={done.has(idOf(item))} toggle={toggle} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+}
