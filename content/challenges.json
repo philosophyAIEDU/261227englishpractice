@@ -1,0 +1,242 @@
+[
+  {
+    "id": "intro",
+    "level": "beginner",
+    "situationKo": "처음 만난 사람에게 나를 소개하세요.",
+    "expression": "I'm interested in...",
+    "hints": {
+      "keywords": [
+        "name",
+        "job / school",
+        "hobby"
+      ],
+      "starter": "Hi, I'm ... and I...",
+      "example": "Hi, I'm Mina and I work at a library. I'm interested in old maps."
+    }
+  },
+  {
+    "id": "morning",
+    "level": "beginner",
+    "situationKo": "평일 아침에 무엇을 하는지 순서대로 말해 보세요.",
+    "expression": "I usually...",
+    "hints": {
+      "keywords": [
+        "wake up",
+        "breakfast",
+        "leave home"
+      ],
+      "starter": "I usually wake up at...",
+      "example": "I usually wake up at six thirty. Then I make coffee and read the news."
+    }
+  },
+  {
+    "id": "weekend",
+    "level": "beginner",
+    "situationKo": "지난 주말에 한 일을 친구에게 들려주세요.",
+    "expression": "I went to...",
+    "hints": {
+      "keywords": [
+        "place",
+        "person",
+        "feeling"
+      ],
+      "starter": "Last weekend, I went to...",
+      "example": "Last weekend, I went to the market with my sister. It was crowded but fun."
+    }
+  },
+  {
+    "id": "food",
+    "level": "beginner",
+    "situationKo": "좋아하는 음식을 외국인 친구에게 소개하세요.",
+    "expression": "It's made with...",
+    "hints": {
+      "keywords": [
+        "name",
+        "ingredients",
+        "taste"
+      ],
+      "starter": "My favorite food is...",
+      "example": "My favorite food is bibimbap. It's made with rice, vegetables, and an egg."
+    }
+  },
+  {
+    "id": "directions",
+    "level": "beginner",
+    "situationKo": "집에서 가장 가까운 역까지 가는 길을 알려 주세요.",
+    "expression": "Go straight and...",
+    "hints": {
+      "keywords": [
+        "straight",
+        "turn left",
+        "next to"
+      ],
+      "starter": "First, go straight and...",
+      "example": "First, go straight and turn left at the bank. The station is next to a bakery."
+    }
+  },
+  {
+    "id": "lost",
+    "level": "intermediate",
+    "situationKo": "가게에 두고 온 우산을 전화로 찾아보세요.",
+    "expression": "I think I left...",
+    "hints": {
+      "keywords": [
+        "umbrella",
+        "yesterday",
+        "color"
+      ],
+      "starter": "Hi, I think I left my...",
+      "example": "Hi, I think I left my umbrella there yesterday evening. It's dark blue with a wooden handle."
+    }
+  },
+  {
+    "id": "late",
+    "level": "intermediate",
+    "situationKo": "약속에 늦는다고 알리고 새 시간을 제안하세요.",
+    "expression": "I'm afraid I'll be...",
+    "hints": {
+      "keywords": [
+        "traffic",
+        "20 minutes",
+        "suggest"
+      ],
+      "starter": "I'm afraid I'll be about...",
+      "example": "I'm afraid I'll be about twenty minutes late because of traffic. Could we meet at three instead?"
+    }
+  },
+  {
+    "id": "movie",
+    "level": "intermediate",
+    "situationKo": "최근에 본 영화나 책을 추천하세요.",
+    "expression": "What I liked most was...",
+    "hints": {
+      "keywords": [
+        "story",
+        "character",
+        "reason"
+      ],
+      "starter": "I recently watched...",
+      "example": "I recently watched a film about a small bakery. What I liked most was the quiet ending."
+    }
+  },
+  {
+    "id": "opinion",
+    "level": "intermediate",
+    "situationKo": "학생이 숙제에 AI를 써도 되는지 의견을 말하세요.",
+    "expression": "I think it depends on...",
+    "hints": {
+      "keywords": [
+        "goal",
+        "effort",
+        "example"
+      ],
+      "starter": "I think it depends on...",
+      "example": "I think it depends on the goal. If I only copy the answer, I don't practice thinking."
+    }
+  },
+  {
+    "id": "complaint",
+    "level": "intermediate",
+    "situationKo": "온라인으로 산 물건이 고장 났어요. 상담원에게 설명하세요.",
+    "expression": "It stopped working...",
+    "hints": {
+      "keywords": [
+        "order",
+        "problem",
+        "request"
+      ],
+      "starter": "I'm calling about...",
+      "example": "I'm calling about a lamp I ordered last week. It stopped working after two days, so I'd like a new one."
+    }
+  },
+  {
+    "id": "change",
+    "level": "intermediate",
+    "situationKo": "최근에 바꾼 습관 하나와 그 이유를 말하세요.",
+    "expression": "I used to..., but now...",
+    "hints": {
+      "keywords": [
+        "before",
+        "now",
+        "result"
+      ],
+      "starter": "I used to..., but now I...",
+      "example": "I used to check my phone in bed, but now I read a few pages. I fall asleep more easily."
+    }
+  },
+  {
+    "id": "research",
+    "level": "advanced",
+    "situationKo": "내가 하는 일이나 공부를 전문가가 아닌 사람에게 설명하세요.",
+    "expression": "In simple terms,...",
+    "hints": {
+      "keywords": [
+        "problem",
+        "method",
+        "why it matters"
+      ],
+      "starter": "In simple terms, I look at...",
+      "example": "In simple terms, I look at how students ask questions. It matters because good questions show real thinking."
+    }
+  },
+  {
+    "id": "disagree",
+    "level": "advanced",
+    "situationKo": "회의에서 동료의 제안에 정중하게 반대하고 대안을 내세요.",
+    "expression": "I see your point, but...",
+    "hints": {
+      "keywords": [
+        "agree partly",
+        "concern",
+        "alternative"
+      ],
+      "starter": "I see your point, but I'm concerned that...",
+      "example": "I see your point, but I'm concerned that we'd lose time. What if we tried it with one team first?"
+    }
+  },
+  {
+    "id": "failure",
+    "level": "advanced",
+    "situationKo": "뜻대로 되지 않았던 경험과 배운 점을 말하세요.",
+    "expression": "Looking back,...",
+    "hints": {
+      "keywords": [
+        "situation",
+        "mistake",
+        "lesson"
+      ],
+      "starter": "Looking back, I should have...",
+      "example": "Looking back, I should have asked for help earlier. Now I share problems as soon as I notice them."
+    }
+  },
+  {
+    "id": "future",
+    "level": "advanced",
+    "situationKo": "10년 뒤 교실이나 일터가 어떻게 달라질지 예상해 보세요.",
+    "expression": "I wouldn't be surprised if...",
+    "hints": {
+      "keywords": [
+        "technology",
+        "people",
+        "worry"
+      ],
+      "starter": "I wouldn't be surprised if...",
+      "example": "I wouldn't be surprised if classrooms became quieter. My worry is that people might talk to each other less."
+    }
+  },
+  {
+    "id": "persuade",
+    "level": "advanced",
+    "situationKo": "친구에게 새로운 취미를 함께 하자고 설득하세요.",
+    "expression": "The best part is that...",
+    "hints": {
+      "keywords": [
+        "benefit",
+        "easy start",
+        "invitation"
+      ],
+      "starter": "You should really try... because...",
+      "example": "You should really try hiking with me. The best part is that you only need good shoes to start."
+    }
+  }
+]

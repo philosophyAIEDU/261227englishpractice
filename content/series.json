@@ -1,0 +1,314 @@
+[
+  {
+    "episode": 1,
+    "title": "API 없이 나만의 AI 영어 회화 선생님 만들기",
+    "summary": "유료 API 없이 내 PC에서 듣고, 대화하고, 말하는 AI를 준비해요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "1분 자기소개 녹음",
+        "to": "/records/compare"
+      },
+      {
+        "label": "설치 마법사",
+        "to": "/setup"
+      },
+      {
+        "label": "LFM3 실험실",
+        "to": "/lab"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep1-baseline",
+        "text": "1분 자기소개를 녹음해 첫날 기록으로 남겼어요"
+      },
+      {
+        "id": "ep1-check",
+        "text": "내 PC 확인으로 쓸 수 있는 모드를 알아봤어요"
+      },
+      {
+        "id": "ep1-install",
+        "text": "설치 마법사를 끝까지 따라 했어요"
+      },
+      {
+        "id": "ep1-connect",
+        "text": "헤더에 로컬 AI 연결 표시가 떴어요"
+      }
+    ],
+    "experiment": {
+      "title": "준비 없이 1분 말하기",
+      "steps": [
+        "대본 없이 1분 동안 자기소개를 녹음해요.",
+        "막힌 곳이 어디였는지 한 줄로 적어 둬요.",
+        "이 녹음은 지우지 말고 8편에서 다시 들어요."
+      ]
+    }
+  },
+  {
+    "episode": 2,
+    "title": "AI로 영어 듣기와 쉐도잉 연습하기",
+    "summary": "느린 속도에서 원래 속도로, 보고 말하다가 가리고 말해요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "듣기",
+        "to": "/practice/listen"
+      },
+      {
+        "label": "쉐도잉",
+        "to": "/practice/shadow"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep2-slow",
+        "text": "0.85× 속도로 세 문장을 들었어요"
+      },
+      {
+        "id": "ep2-shadow",
+        "text": "세 문장을 따라 말하고 녹음했어요"
+      },
+      {
+        "id": "ep2-hide",
+        "text": "문장을 가리고 한 번 더 말했어요"
+      }
+    ],
+    "experiment": {
+      "title": "보고 말하기와 가리고 말하기",
+      "steps": [
+        "한 문장을 보면서 따라 말해요.",
+        "같은 문장을 가리고 말해요.",
+        "두 받아쓰기에서 빠진 단어를 비교해요."
+      ]
+    }
+  },
+  {
+    "episode": 3,
+    "title": "내가 말한 영어를 AI가 얼마나 잘 알아들을까?",
+    "summary": "받아쓰기 결과를 어디까지 믿을 수 있는지 직접 실험해요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "받아쓰기 비교",
+        "to": "/practice/shadow"
+      },
+      {
+        "label": "음성 인식을 믿어도 될까?",
+        "to": "/tips/trust-speech-recognition"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep3-same",
+        "text": "같은 문장을 세 번 말해 봤어요"
+      },
+      {
+        "id": "ep3-diff",
+        "text": "결과가 달라진 단어를 찾았어요"
+      },
+      {
+        "id": "ep3-listen",
+        "text": "내 녹음을 직접 들어 봤어요"
+      }
+    ],
+    "experiment": {
+      "title": "같은 문장을 세 가지로 말하기",
+      "steps": [
+        "한 문장을 평소처럼, 빠르게, 또박또박 말해요.",
+        "받아쓰기 세 개를 비교해요.",
+        "내 녹음을 들으며 내 발음 때문인지 인식 때문인지 생각해 봐요."
+      ]
+    }
+  },
+  {
+    "episode": 4,
+    "title": "내 영어 표현을 한 단계 업그레이드하기",
+    "summary": "내가 만든 문장을 먼저 말하고, 더 자연스러운 표현을 배워요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "문장 만들기",
+        "to": "/practice/make"
+      },
+      {
+        "label": "피드백",
+        "to": "/practice/feedback"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep4-make",
+        "text": "힌트 없이 문장 만들기를 하나 했어요"
+      },
+      {
+        "id": "ep4-feedback",
+        "text": "고칠 곳을 세 개까지만 골랐어요"
+      },
+      {
+        "id": "ep4-again",
+        "text": "피드백을 가리고 다시 말했어요"
+      }
+    ],
+    "experiment": {
+      "title": "힌트를 늦게 열어 보기",
+      "steps": [
+        "힌트를 열지 않고 30초를 채워 봐요.",
+        "막혔을 때만 1단계 힌트를 열어요.",
+        "어느 단계에서 말이 풀렸는지 적어 둬요."
+      ]
+    }
+  },
+  {
+    "episode": 5,
+    "title": "나에게 맞는 AI 영어 과외 선생님 만들기",
+    "summary": "수준과 힌트를 조절해 조금 어려운 연습을 만들어요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "연습 설정",
+        "to": "/practice"
+      },
+      {
+        "label": "수준별 추천 코스",
+        "to": "/tips/courses"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep5-level",
+        "text": "내 수준을 골랐어요"
+      },
+      {
+        "id": "ep5-hint",
+        "text": "힌트 단계를 정했어요"
+      },
+      {
+        "id": "ep5-try",
+        "text": "한 단계 높은 수준도 해 봤어요"
+      }
+    ],
+    "experiment": {
+      "title": "딱 맞는 어려움 찾기",
+      "steps": [
+        "지금 수준으로 역할극이나 문장 만들기를 해요.",
+        "한 단계 높여 같은 상황을 다시 해요.",
+        "조금 버겁지만 끝까지 말할 수 있는 쪽을 골라요."
+      ]
+    }
+  },
+  {
+    "episode": 6,
+    "title": "AI와 실제 상황처럼 영어로 대화하기",
+    "summary": "학회, 여행, 면접 상황에서 AI와 역할극을 해요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "역할극",
+        "to": "/practice/talk"
+      },
+      {
+        "label": "말이 막힐 때",
+        "to": "/tips/when-stuck"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep6-talk",
+        "text": "역할극 하나를 끝까지 했어요"
+      },
+      {
+        "id": "ep6-repair",
+        "text": "막혔을 때 시간 버는 표현을 썼어요"
+      },
+      {
+        "id": "ep6-feedback",
+        "text": "대화 뒤에 피드백 카드를 봤어요"
+      }
+    ],
+    "experiment": {
+      "title": "되묻기 연습",
+      "steps": [
+        "대화하면서 한 번은 일부러 되물어 봐요.",
+        "Could you say that again? 같은 표현을 써요.",
+        "되물은 뒤 대화가 어떻게 이어졌는지 살펴봐요."
+      ]
+    }
+  },
+  {
+    "episode": 7,
+    "title": "나에게 맞는 영어 복습 시스템 만들기",
+    "summary": "피드백에서 나온 표현을 1일, 3일, 7일, 14일 뒤에 다시 만나요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "복습 카드",
+        "to": "/records/cards"
+      },
+      {
+        "label": "내 기록",
+        "to": "/records"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep7-cards",
+        "text": "복습 카드가 저장된 것을 확인했어요"
+      },
+      {
+        "id": "ep7-review",
+        "text": "오늘 카드를 소리 내어 복습했어요"
+      },
+      {
+        "id": "ep7-use",
+        "text": "복습한 표현을 대화에서 써 봤어요"
+      }
+    ],
+    "experiment": {
+      "title": "배운 표현 써먹기",
+      "steps": [
+        "복습 카드에서 표현 하나를 골라요.",
+        "오늘 역할극이나 문장 만들기에서 꼭 써 봐요.",
+        "내 기록에서 새로 쓴 표현 수를 확인해요."
+      ]
+    }
+  },
+  {
+    "episode": 8,
+    "title": "AI로 공부하면 영어 실력이 정말 늘어날까?",
+    "summary": "첫날 녹음과 오늘 녹음을 나란히 놓고 살펴봐요.",
+    "youtubeUrl": "",
+    "features": [
+      {
+        "label": "첫날과 오늘 비교",
+        "to": "/records/compare"
+      },
+      {
+        "label": "성장 지표 읽는 법",
+        "to": "/tips/reading-growth"
+      }
+    ],
+    "checklist": [
+      {
+        "id": "ep8-new",
+        "text": "연습하지 않은 새 주제로 녹음했어요"
+      },
+      {
+        "id": "ep8-compare",
+        "text": "첫날 녹음과 나란히 들었어요"
+      },
+      {
+        "id": "ep8-note",
+        "text": "달라진 점과 그대로인 점을 하나씩 적었어요"
+      }
+    ],
+    "experiment": {
+      "title": "새 주제로 비교하기",
+      "steps": [
+        "첫날과 같은 주제가 아니라 비슷하게 쉬운 새 주제를 골라요.",
+        "연습하지 않고 바로 1분 동안 말해요.",
+        "숫자만 보지 말고 두 녹음을 직접 들어 봐요."
+      ]
+    }
+  }
+]

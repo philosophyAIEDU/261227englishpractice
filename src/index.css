@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import '@fontsource-variable/literata/wght.css';
+
+/* 색은 채널 로고에서 가져왔다. 골드는 안내, 로브의 남색은 영어 문장. */
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-en: 'Literata Variable', Georgia, serif;
+  --color-cream: #fbf6e9;
+  --color-paper: #fffdf7;
+  --color-ink: #34332c;
+  --color-soft: #5e5b4e;
+  --color-line: #e2d7bb;
+  --color-gold: #c18900;
+  --color-gold-bright: #efb92f;
+  --color-gold-pale: #f7e8bd;
+  --color-gold-deep: #765300;
+  --color-navy: #1d1a75;
+  --color-navy-pale: #e8e7f6;
+  --color-ok: #2a6638;
+  --color-ok-pale: #e3f0e2;
+  --color-warn: #7d5100;
+  --color-warn-pale: #fdedc4;
+  --color-stop: #9b2c23;
+  --color-stop-pale: #f9e3df;
+}
+
+@layer base {
+  html {
+    font-size: 106.25%;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.35;
+    font-weight: 750;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary,
+  label:has(input) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  dialog::backdrop {
+    background: rgb(52 51 44 / 0.55);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility en {
+  font-family: var(--font-en);
+  color: var(--color-navy);
+  word-break: normal;
+}
+@utility card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "professor",
+    "titleKo": "해외 교수와 인사",
+    "icon": "graduation-cap",
+    "situation": "An international academic meeting. A visiting professor and the learner meet for the first time during a coffee break.",
+    "aiRole": "a friendly visiting professor of education from Canada",
+    "learnerRole": "a Korean attendee introducing themselves",
+    "levels": {
+      "beginner": {
+        "goalKo": "이름과 하는 일을 말하고 인사하기",
+        "expressions": [
+          "Nice to meet you.",
+          "I'm a...",
+          "I'm interested in..."
+        ]
+      },
+      "intermediate": {
+        "goalKo": "내 관심사를 소개하고 상대의 연구에 대해 묻기",
+        "expressions": [
+          "I'm really interested in...",
+          "Could you tell me more about...?",
+          "What are you working on now?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "공통 관심사를 찾고 다음에 연락할 방법 정하기",
+        "expressions": [
+          "I'd love to hear your thoughts on...",
+          "That relates to my work on...",
+          "Would it be all right if I emailed you?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "conference",
+    "titleKo": "학회 질의응답",
+    "icon": "presentation",
+    "situation": "The question and answer time after the learner's short conference presentation.",
+    "aiRole": "a curious audience member who listened to the learner's talk",
+    "learnerRole": "the presenter",
+    "levels": {
+      "beginner": {
+        "goalKo": "내 발표 주제를 한 문장으로 다시 말하기",
+        "expressions": [
+          "My topic is...",
+          "I think...",
+          "Could you repeat the question?"
+        ]
+      },
+      "intermediate": {
+        "goalKo": "질문을 확인하고 이유를 들어 답하기",
+        "expressions": [
+          "That's a good question.",
+          "If I understand correctly...",
+          "The main reason is..."
+        ]
+      },
+      "advanced": {
+        "goalKo": "한계를 인정하면서 내 주장을 지키기",
+        "expressions": [
+          "That's a fair point.",
+          "One limitation is...",
+          "What our data suggests is..."
+        ]
+      }
+    }
+  },
+  {
+    "id": "airport",
+    "titleKo": "공항 체크인과 입국",
+    "icon": "plane",
+    "situation": "The learner is at an international airport, first at the check-in counter and then answering simple travel questions.",
+    "aiRole": "a polite airline and airport officer",
+    "learnerRole": "a traveler",
+    "levels": {
+      "beginner": {
+        "goalKo": "좌석과 짐에 대해 말하기",
+        "expressions": [
+          "I'd like a window seat, please.",
+          "I have one bag.",
+          "I'm here for..."
+        ]
+      },
+      "intermediate": {
+        "goalKo": "여행 목적과 일정을 설명하기",
+        "expressions": [
+          "I'm staying for...",
+          "I'll be visiting...",
+          "Is my flight on time?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "놓친 연결편 문제를 해결하기",
+        "expressions": [
+          "I missed my connection because...",
+          "What are my options?",
+          "Would it be possible to...?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "hotel",
+    "titleKo": "호텔",
+    "icon": "bed",
+    "situation": "The front desk of a hotel.",
+    "aiRole": "a helpful hotel receptionist",
+    "learnerRole": "a guest",
+    "levels": {
+      "beginner": {
+        "goalKo": "체크인하고 필요한 것 묻기",
+        "expressions": [
+          "I have a reservation.",
+          "What time is breakfast?",
+          "Can I have...?"
+        ]
+      },
+      "intermediate": {
+        "goalKo": "방에 생긴 문제를 말하고 부탁하기",
+        "expressions": [
+          "There's a problem with...",
+          "Could you send someone to...?",
+          "Would it be possible to change rooms?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "요금 문제를 정중하게 따지고 합의하기",
+        "expressions": [
+          "I believe there's been a mistake.",
+          "I was told that...",
+          "I'd appreciate it if..."
+        ]
+      }
+    }
+  },
+  {
+    "id": "restaurant",
+    "titleKo": "식당에서 주문하기",
+    "icon": "utensils",
+    "situation": "A casual restaurant at dinner time.",
+    "aiRole": "a cheerful server",
+    "learnerRole": "a customer",
+    "levels": {
+      "beginner": {
+        "goalKo": "음식과 음료 주문하기",
+        "expressions": [
+          "I'd like...",
+          "Can I have...?",
+          "The check, please."
+        ]
+      },
+      "intermediate": {
+        "goalKo": "추천을 받고 못 먹는 음식 알리기",
+        "expressions": [
+          "What do you recommend?",
+          "I'm allergic to...",
+          "Does it come with...?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "주문이 잘못 나온 상황을 부드럽게 해결하기",
+        "expressions": [
+          "I think there might be a mix-up.",
+          "I ordered..., not...",
+          "No worries, but could you...?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "smalltalk",
+    "titleKo": "일상 스몰토크",
+    "icon": "coffee",
+    "situation": "A relaxed chat between two people who just met at a weekend language exchange cafe.",
+    "aiRole": "a friendly person who lives nearby",
+    "learnerRole": "a new visitor",
+    "levels": {
+      "beginner": {
+        "goalKo": "좋아하는 것과 주말 이야기하기",
+        "expressions": [
+          "I like to...",
+          "On weekends, I...",
+          "How about you?"
+        ]
+      },
+      "intermediate": {
+        "goalKo": "최근 경험을 이야기하고 되묻기",
+        "expressions": [
+          "I've been into... lately.",
+          "That reminds me of...",
+          "Have you ever...?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "생각이 다른 주제를 편하게 나누기",
+        "expressions": [
+          "I see it a bit differently.",
+          "It depends on...",
+          "What makes you say that?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "interview",
+    "titleKo": "영어 면접",
+    "icon": "briefcase",
+    "situation": "A friendly job interview at an international organization.",
+    "aiRole": "an interviewer who is calm and encouraging",
+    "learnerRole": "a job applicant",
+    "levels": {
+      "beginner": {
+        "goalKo": "나와 내 장점을 짧게 소개하기",
+        "expressions": [
+          "I'm good at...",
+          "I worked at...",
+          "I want to..."
+        ]
+      },
+      "intermediate": {
+        "goalKo": "경험을 예로 들어 답하기",
+        "expressions": [
+          "For example, I...",
+          "I was responsible for...",
+          "I learned that..."
+        ]
+      },
+      "advanced": {
+        "goalKo": "어려웠던 상황과 배운 점을 조리 있게 말하기",
+        "expressions": [
+          "The biggest challenge was...",
+          "I took the initiative to...",
+          "Looking back, I..."
+        ]
+      }
+    }
+  },
+  {
+    "id": "shopping",
+    "titleKo": "가게에서 물건 사기",
+    "icon": "shopping-bag",
+    "situation": "A small clothing and gift shop.",
+    "aiRole": "a friendly shop assistant",
+    "learnerRole": "a customer",
+    "levels": {
+      "beginner": {
+        "goalKo": "찾는 물건과 크기 말하기",
+        "expressions": [
+          "I'm looking for...",
+          "Do you have this in...?",
+          "How much is it?"
+        ]
+      },
+      "intermediate": {
+        "goalKo": "입어 보고 비교해서 고르기",
+        "expressions": [
+          "Can I try this on?",
+          "It's a little too...",
+          "Which one is better for...?"
+        ]
+      },
+      "advanced": {
+        "goalKo": "환불이나 교환을 조리 있게 부탁하기",
+        "expressions": [
+          "I'd like to return...",
+          "I bought this... ago, but...",
+          "Is there any way to...?"
+        ]
+      }
+    }
+  }
+]

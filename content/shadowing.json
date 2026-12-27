@@ -1,0 +1,362 @@
+[
+  {
+    "id": "b01",
+    "level": "beginner",
+    "en": "Nice to meet you.",
+    "ko": "만나서 반가워요."
+  },
+  {
+    "id": "b02",
+    "level": "beginner",
+    "en": "I'm from Korea.",
+    "ko": "저는 한국에서 왔어요."
+  },
+  {
+    "id": "b03",
+    "level": "beginner",
+    "en": "I like to read books on weekends.",
+    "ko": "저는 주말에 책 읽는 걸 좋아해요."
+  },
+  {
+    "id": "b04",
+    "level": "beginner",
+    "en": "Could you say that again, please?",
+    "ko": "다시 한번 말씀해 주시겠어요?"
+  },
+  {
+    "id": "b05",
+    "level": "beginner",
+    "en": "I'm still learning English.",
+    "ko": "저는 아직 영어를 배우는 중이에요."
+  },
+  {
+    "id": "b06",
+    "level": "beginner",
+    "en": "How was your weekend?",
+    "ko": "주말 어떻게 보냈어요?"
+  },
+  {
+    "id": "b07",
+    "level": "beginner",
+    "en": "I usually get up at seven.",
+    "ko": "저는 보통 일곱 시에 일어나요."
+  },
+  {
+    "id": "b08",
+    "level": "beginner",
+    "en": "Can I have a glass of water?",
+    "ko": "물 한 잔 주시겠어요?"
+  },
+  {
+    "id": "b09",
+    "level": "beginner",
+    "en": "Where is the nearest station?",
+    "ko": "가장 가까운 역이 어디예요?"
+  },
+  {
+    "id": "b10",
+    "level": "beginner",
+    "en": "I'd like a window seat, please.",
+    "ko": "창가 자리로 부탁드려요."
+  },
+  {
+    "id": "b11",
+    "level": "beginner",
+    "en": "It's a little cold today.",
+    "ko": "오늘은 조금 춥네요."
+  },
+  {
+    "id": "b12",
+    "level": "beginner",
+    "en": "What do you do for fun?",
+    "ko": "취미로 어떤 걸 하세요?"
+  },
+  {
+    "id": "b13",
+    "level": "beginner",
+    "en": "I'm looking for a small bag.",
+    "ko": "작은 가방을 찾고 있어요."
+  },
+  {
+    "id": "b14",
+    "level": "beginner",
+    "en": "Let me think for a second.",
+    "ko": "잠깐 생각해 볼게요."
+  },
+  {
+    "id": "b15",
+    "level": "beginner",
+    "en": "My favorite food is noodles.",
+    "ko": "제가 가장 좋아하는 음식은 국수예요."
+  },
+  {
+    "id": "b16",
+    "level": "beginner",
+    "en": "Thank you for your help.",
+    "ko": "도와주셔서 고마워요."
+  },
+  {
+    "id": "b17",
+    "level": "beginner",
+    "en": "I have a question about this.",
+    "ko": "이것에 대해 질문이 있어요."
+  },
+  {
+    "id": "b18",
+    "level": "beginner",
+    "en": "See you tomorrow morning.",
+    "ko": "내일 아침에 봐요."
+  },
+  {
+    "id": "b19",
+    "level": "beginner",
+    "en": "I went to the park with my friend.",
+    "ko": "친구와 공원에 갔어요."
+  },
+  {
+    "id": "b20",
+    "level": "beginner",
+    "en": "That sounds like a good idea.",
+    "ko": "좋은 생각 같아요."
+  },
+  {
+    "id": "i01",
+    "level": "intermediate",
+    "en": "I've been studying English for about two years.",
+    "ko": "영어를 공부한 지 이 년쯤 됐어요."
+  },
+  {
+    "id": "i02",
+    "level": "intermediate",
+    "en": "I'm really interested in how people learn languages.",
+    "ko": "저는 사람들이 언어를 배우는 방식에 정말 관심이 있어요."
+  },
+  {
+    "id": "i03",
+    "level": "intermediate",
+    "en": "Could you tell me a little more about that?",
+    "ko": "그것에 대해 조금 더 말씀해 주시겠어요?"
+  },
+  {
+    "id": "i04",
+    "level": "intermediate",
+    "en": "I'm not sure I understood your question.",
+    "ko": "질문을 제대로 이해했는지 잘 모르겠어요."
+  },
+  {
+    "id": "i05",
+    "level": "intermediate",
+    "en": "If I had more time, I would travel more often.",
+    "ko": "시간이 더 있다면 여행을 더 자주 할 거예요."
+  },
+  {
+    "id": "i06",
+    "level": "intermediate",
+    "en": "It took me a while to get used to it.",
+    "ko": "익숙해지는 데 시간이 좀 걸렸어요."
+  },
+  {
+    "id": "i07",
+    "level": "intermediate",
+    "en": "What I like most is talking with new people.",
+    "ko": "제가 가장 좋아하는 건 새로운 사람들과 이야기하는 거예요."
+  },
+  {
+    "id": "i08",
+    "level": "intermediate",
+    "en": "I was wondering if you could help me with this.",
+    "ko": "이것 좀 도와주실 수 있을지 궁금했어요."
+  },
+  {
+    "id": "i09",
+    "level": "intermediate",
+    "en": "I'm sorry, but my room hasn't been cleaned yet.",
+    "ko": "죄송하지만 제 방이 아직 청소되지 않았어요."
+  },
+  {
+    "id": "i10",
+    "level": "intermediate",
+    "en": "To be honest, I found it a bit difficult.",
+    "ko": "솔직히 말하면 조금 어려웠어요."
+  },
+  {
+    "id": "i11",
+    "level": "intermediate",
+    "en": "I'd rather stay home and watch a movie tonight.",
+    "ko": "오늘 밤에는 집에서 영화를 보는 게 좋겠어요."
+  },
+  {
+    "id": "i12",
+    "level": "intermediate",
+    "en": "The meeting has been moved to Thursday afternoon.",
+    "ko": "회의가 목요일 오후로 옮겨졌어요."
+  },
+  {
+    "id": "i13",
+    "level": "intermediate",
+    "en": "I usually take notes so I don't forget things.",
+    "ko": "잊지 않으려고 보통 메모를 해요."
+  },
+  {
+    "id": "i14",
+    "level": "intermediate",
+    "en": "That reminds me of a trip I took last year.",
+    "ko": "그 말을 들으니 작년에 갔던 여행이 생각나요."
+  },
+  {
+    "id": "i15",
+    "level": "intermediate",
+    "en": "Do you mind if I sit here?",
+    "ko": "여기 앉아도 괜찮을까요?"
+  },
+  {
+    "id": "i16",
+    "level": "intermediate",
+    "en": "I ended up missing the last train.",
+    "ko": "결국 마지막 기차를 놓쳤어요."
+  },
+  {
+    "id": "i17",
+    "level": "intermediate",
+    "en": "It depends on how much time we have.",
+    "ko": "시간이 얼마나 있느냐에 따라 달라요."
+  },
+  {
+    "id": "i18",
+    "level": "intermediate",
+    "en": "I'm looking forward to seeing you again.",
+    "ko": "다시 뵙기를 기대하고 있어요."
+  },
+  {
+    "id": "i19",
+    "level": "intermediate",
+    "en": "Let me explain what I mean by that.",
+    "ko": "그 말이 무슨 뜻인지 설명해 볼게요."
+  },
+  {
+    "id": "i20",
+    "level": "intermediate",
+    "en": "As far as I know, the store closes at nine.",
+    "ko": "제가 알기로는 그 가게는 아홉 시에 닫아요."
+  },
+  {
+    "id": "a01",
+    "level": "advanced",
+    "en": "That's a good question, and I'm still thinking about it myself.",
+    "ko": "좋은 질문이에요. 저도 아직 생각하고 있는 문제예요."
+  },
+  {
+    "id": "a02",
+    "level": "advanced",
+    "en": "One thing I'd like to point out is that context matters a lot.",
+    "ko": "한 가지 짚고 싶은 점은 맥락이 아주 중요하다는 거예요."
+  },
+  {
+    "id": "a03",
+    "level": "advanced",
+    "en": "I see your point, but I'd look at it from a different angle.",
+    "ko": "무슨 말씀인지 알겠지만, 저는 다른 각도에서 볼 것 같아요."
+  },
+  {
+    "id": "a04",
+    "level": "advanced",
+    "en": "It's not so much the result as the process that interests me.",
+    "ko": "제 관심을 끄는 건 결과라기보다 과정이에요."
+  },
+  {
+    "id": "a05",
+    "level": "advanced",
+    "en": "Had I known about it earlier, I would have joined the project.",
+    "ko": "더 일찍 알았더라면 그 프로젝트에 참여했을 거예요."
+  },
+  {
+    "id": "a06",
+    "level": "advanced",
+    "en": "The more I practiced, the less I worried about making mistakes.",
+    "ko": "연습할수록 실수에 대한 걱정이 줄었어요."
+  },
+  {
+    "id": "a07",
+    "level": "advanced",
+    "en": "What surprised me was how quickly people adapted to the change.",
+    "ko": "놀라웠던 건 사람들이 변화에 얼마나 빨리 적응했는가였어요."
+  },
+  {
+    "id": "a08",
+    "level": "advanced",
+    "en": "I'd be happy to go into more detail if we have time.",
+    "ko": "시간이 있다면 더 자세히 말씀드릴게요."
+  },
+  {
+    "id": "a09",
+    "level": "advanced",
+    "en": "We should weigh the benefits against the possible risks.",
+    "ko": "이점을 일어날 수 있는 위험과 견주어 봐야 해요."
+  },
+  {
+    "id": "a10",
+    "level": "advanced",
+    "en": "I tend to work better when I have a clear deadline.",
+    "ko": "저는 마감이 분명할 때 일을 더 잘하는 편이에요."
+  },
+  {
+    "id": "a11",
+    "level": "advanced",
+    "en": "It never occurred to me that someone might disagree.",
+    "ko": "누군가 동의하지 않을 수 있다는 생각을 전혀 못 했어요."
+  },
+  {
+    "id": "a12",
+    "level": "advanced",
+    "en": "Let me put it another way so it's easier to follow.",
+    "ko": "이해하기 쉽게 다르게 말해 볼게요."
+  },
+  {
+    "id": "a13",
+    "level": "advanced",
+    "en": "There's a fine line between being direct and being rude.",
+    "ko": "솔직한 것과 무례한 것은 한 끗 차이예요."
+  },
+  {
+    "id": "a14",
+    "level": "advanced",
+    "en": "I took the initiative to bring both teams together.",
+    "ko": "제가 먼저 나서서 두 팀을 한자리에 모았어요."
+  },
+  {
+    "id": "a15",
+    "level": "advanced",
+    "en": "Even though it didn't go as planned, I learned a great deal.",
+    "ko": "계획대로 되지는 않았지만 많은 것을 배웠어요."
+  },
+  {
+    "id": "a16",
+    "level": "advanced",
+    "en": "What we need is a solution that works for everyone involved.",
+    "ko": "우리에게 필요한 건 모두에게 맞는 해결책이에요."
+  },
+  {
+    "id": "a17",
+    "level": "advanced",
+    "en": "I'd hesitate to draw any conclusions from such a small group.",
+    "ko": "그렇게 작은 집단에서 결론을 내리는 건 망설여져요."
+  },
+  {
+    "id": "a18",
+    "level": "advanced",
+    "en": "Technology can support learning, but it can't replace the effort.",
+    "ko": "기술은 배움을 도울 수 있지만 노력을 대신할 수는 없어요."
+  },
+  {
+    "id": "a19",
+    "level": "advanced",
+    "en": "If anything, the experience made me more curious than before.",
+    "ko": "오히려 그 경험 덕분에 전보다 더 궁금해졌어요."
+  },
+  {
+    "id": "a20",
+    "level": "advanced",
+    "en": "I couldn't agree more, especially when it comes to young learners.",
+    "ko": "전적으로 동의해요. 특히 어린 학습자라면 더 그래요."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "checkedAt": "",
+  "note": "운영자가 공식 요금 페이지를 직접 확인한 뒤 checkedAt(YYYY-MM-DD)과 items를 채우면 화면에 표가 나타납니다. 확인하지 않은 가격은 넣지 마세요.",
+  "items": [],
+  "officialLinks": [
+    {
+      "label": "OpenAI 요금 안내",
+      "url": "https://openai.com/api/pricing/"
+    },
+    {
+      "label": "Google Gemini API 요금 안내",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  ]
+}

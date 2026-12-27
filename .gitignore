@@ -1,0 +1,14 @@
+node_modules
+dist
+*.local
+*.tsbuildinfo
+.DS_Store
+.vercel
+.netlify
+test-results
+playwright-report
+public/downloads
+local-server/app
+local-server/.venv
+__pycache__
+.pytest_cache
