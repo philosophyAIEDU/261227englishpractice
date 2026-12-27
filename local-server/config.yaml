@@ -1,0 +1,26 @@
+# AI라는 날개 로컬 서버 설정
+# 고친 뒤에는 start.bat을 껐다가 다시 켜 주세요.
+
+port: 8765
+
+# start.bat이 열어 줄 사이트 주소
+site_url: "https://ai-wings-english.vercel.app"
+
+# 이 주소의 사이트만 서버를 쓸 수 있어요. 다른 주소로 배포했다면 여기에 추가하세요. (끝에 / 없이)
+allowed_origins:
+  - "https://ai-wings-english.vercel.app"
+  - "http://localhost:5173"
+
+stt:
+  model: "small.en"      # 고사양 PC는 "medium.en"
+  device: "cpu"          # cpu 또는 cuda
+  compute_type: "int8"
+
+chat:
+  model: "qwen3.5:4b"
+  ollama_url: "http://127.0.0.1:11434"
+  keep_alive: "30m"      # 대화 사이에 모델을 메모리에 두는 시간
+
+tts:
+  voice: "af_heart"
+  device: "cpu"

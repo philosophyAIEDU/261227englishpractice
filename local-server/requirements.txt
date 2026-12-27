@@ -1,0 +1,14 @@
+# 실제로 함께 돌려 본 버전으로 고정했어요. 특히 torch는 최신판(2.16)에서 Kokoro가 실행되지 않아요.
+fastapi==0.169.0
+uvicorn==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0
+PyYAML==6.0.5
+faster-whisper==1.2.1
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.8.0
+transformers==5.27.1
+spacy==3.8.21
+soundfile==0.14.0
+numpy==2.4.6
