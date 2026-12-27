@@ -64,6 +64,10 @@ class KokoroEngine(Engine):
 
     def _pipeline(self, lang: str) -> Any:
         if lang not in self.pipelines:
+            from .espeak_data import prepare_espeak
+
+            if not self.pipelines:
+                prepare_espeak()
             from kokoro import KPipeline
 
             shared = next(iter(self.pipelines.values())).model if self.pipelines else True

@@ -1,7 +1,9 @@
+import os
 import socket
 import sys
 import threading
 import time
+import warnings
 import webbrowser
 
 import uvicorn
@@ -11,6 +13,10 @@ from .config import ROOT, load_config
 
 
 def main() -> None:
+    # 쓰는 데 지장이 없는 영어 경고가 진짜 오류를 가리지 않게 한다.
+    os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    warnings.filterwarnings("ignore", category=UserWarning)
+    warnings.filterwarnings("ignore", category=FutureWarning)
     try:
         config = load_config()
     except Exception as error:  # noqa: BLE001

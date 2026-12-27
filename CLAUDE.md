@@ -27,6 +27,7 @@
 - 기록 구조를 바꾸면 `src/db/migrations.ts`의 `SCHEMA_VERSION`을 올리고 같은 파일에 단계를 추가한다.
 - 설정은 IndexedDB가 아니라 localStorage(`src/lib/prefs.ts`)에 있다. 모두 지우기는 둘 다 지워야 한다.
 - 받아쓰기가 틀릴 수 있으므로, 학습자가 실제로 한 말이 아닌 피드백 항목은 `parseFeedback`이 버린다.
+- espeak-ng(Kokoro의 발음 부품)는 한글이 들었거나 긴 폴더 경로에서 서버 프로세스를 통째로 끝내 버린다. `local-server/server/espeak_data.py`가 데이터를 짧은 영문 경로로 복사해 막는다. kokoro를 import하기 전에 불러야 한다.
 - `package-lock.json`은 npm 11로 만들었다. npm 10은 이 의존성 묶음을 새로 풀다가 멈춘다. `npm ci`는 npm 10에서도 된다.
 
 ## 확인
