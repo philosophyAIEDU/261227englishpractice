@@ -10,7 +10,7 @@
         "to": "/records/compare"
       },
       {
-        "label": "설치 마법사",
+        "label": "로컬 AI 설치하기",
         "to": "/setup"
       },
       {
@@ -29,7 +29,7 @@
       },
       {
         "id": "ep1-install",
-        "text": "설치 마법사를 끝까지 따라 했어요"
+        "text": "설치를 끝까지 따라 했어요"
       },
       {
         "id": "ep1-connect",

@@ -8,7 +8,7 @@ import { ConnectionBadge } from './ConnectionBadge'
 import { Button, Dialog } from './ui'
 
 const NAV = [
-  ['/', ko.nav.home], ['/guide', ko.nav.guide], ['/practice', ko.nav.practice], ['/records', ko.nav.records],
+  ['/', ko.nav.home], ['/guide', ko.nav.guide], ['/how', ko.nav.how], ['/practice', ko.nav.practice], ['/records', ko.nav.records],
   ['/tips', ko.nav.tips], ['/series', ko.nav.series], ['/faq', ko.nav.faq],
 ] as const
 

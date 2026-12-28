@@ -48,7 +48,7 @@ const steps: Record<StepId, { name: string; short: string; what: string; how: [s
 export const ko = {
   siteName: 'AI라는 날개',
   fullName: 'AI라는 날개: 영어 실력 향상 프로젝트',
-  nav: { home: '홈', guide: '시작 가이드', practice: '연습실', records: '내 기록', tips: '공부법', series: '시리즈', faq: 'FAQ', menu: '메뉴', skip: '본문으로 바로 가기', main: '주요 메뉴' },
+  nav: { home: '홈', guide: '시작 가이드', how: 'AI 원리', practice: '연습실', records: '내 기록', tips: '공부법', series: '시리즈', faq: 'FAQ', menu: '메뉴', skip: '본문으로 바로 가기', main: '주요 메뉴' },
   footer: {
     privacy: '녹음과 대화는 내 브라우저와 내 PC 밖으로 나가지 않아요.',
     made: '유튜브 「필로소피 AI 교육」과 함께해요.',
@@ -100,7 +100,7 @@ export const ko = {
     whoSub: '하나를 고르면 맞는 시작점으로 안내해요.',
     paths: [
       { icon: 'sprout', title: '설치 없이 바로 해볼래요', desc: '브라우저만 있으면 돼요. 듣고, 따라 말하고, 받아쓰기를 비교해요.', to: '/practice/shadow', cta: '쉐도잉부터 시작' },
-      { icon: 'laptop', title: '내 PC에 AI를 설치해서 대화까지 하고 싶어요', desc: '무료 AI를 내 PC에 설치해요. 역할극과 AI 피드백까지 쓸 수 있어요.', to: '/setup', cta: '설치 마법사 열기' },
+      { icon: 'laptop', title: '내 PC에 AI를 설치해서 대화까지 하고 싶어요', desc: '무료 AI를 내 PC에 설치해요. 역할극과 AI 피드백까지 쓸 수 있어요.', to: '/setup', cta: '설치 화면 열기' },
       { icon: 'clapperboard', title: '유튜브 영상을 보고 따라 하고 있어요', desc: '영상 편마다 쓰는 기능과 따라 하기 목록을 모아 뒀어요.', to: '/series', cta: '시리즈 보기' },
     ],
     map: '한눈에 보는 여섯 단계',
@@ -135,7 +135,7 @@ export const ko = {
     lead: '내 PC에서 무엇을 쓸 수 있는지 먼저 확인하고, 두 가지 모드 중 하나로 시작해요.',
     modes: '두 가지 모드',
     light: { name: '가벼운 모드', desc: '설치 없이 브라우저 안에서 AI가 돌아가요. 휴대폰에서도 열려요.', can: ['듣기', '따라 말하기와 받아쓰기 비교', '문장 만들기', 'AI 없이 다시 말하기', '복습 카드와 기록'], cta: '가벼운 모드로 시작' },
-    local: { name: '로컬 AI 모드', desc: '내 PC에 무료 AI를 설치해요. 처음 설치에 시간이 조금 걸려요.', can: ['가벼운 모드의 모든 기능', 'AI와 역할극', 'AI 피드백 카드', '더 빠르고 정확한 받아쓰기'], cta: '설치 마법사 열기' },
+    local: { name: '로컬 AI 모드', desc: '내 PC에 무료 AI를 설치해요. 처음 설치에 시간이 조금 걸려요.', can: ['가벼운 모드의 모든 기능', 'AI와 역할극', 'AI 피드백 카드', '더 빠르고 정확한 받아쓰기'], cta: '설치 화면 열기' },
     check: '내 PC 확인하기',
     checkSub: '브라우저가 알려 주는 정보로 대략 살펴봐요. 어디에도 보내지 않아요.',
     gpuLabel: '내 PC의 그래픽카드는?',
@@ -164,70 +164,138 @@ export const ko = {
       ['그래픽카드 없음', '가벼운 모드', 'Qwen을 CPU로도 돌릴 수 있지만 대답을 오래 기다려야 해요.'],
       ['고사양 (12GB 이상)', '기본 구성 + Whisper medium.en', 'config.yaml에서 small.en을 medium.en으로 바꿔요.'],
     ],
-    setupCta: '설치 마법사로 가기',
+    setupCta: '설치하러 가기',
   },
   setup: {
-    title: '로컬 AI 설치 마법사',
-    lead: '다섯 단계를 차례로 따라 하면 내 PC에서 AI와 대화할 수 있어요. 체크한 곳까지 저장되니 나눠서 해도 돼요.',
+    title: '로컬 AI 설치하기',
+    lead: '파일 하나를 받아 더블클릭하면 필요한 AI가 차례로 설치돼요.',
     progress: (a: number, b: number) => `${b}단계 중 ${a}단계를 마쳤어요`,
-    windows: 'Windows PC를 기준으로 안내해요. 내려받는 파일이 커서 디스크에 여유 공간이 15GB쯤 있으면 좋아요.',
-    verify: '잘 됐는지 확인하는 법',
+    before: '시작하기 전에',
+    beforeItems: ['Windows PC에서 Chrome이나 Edge로 이 페이지를 열어 주세요.', '디스크에 15GB쯤 여유가 있어야 해요.', '처음 한 번은 받을 것이 많아요. 시간이 넉넉할 때 시작하세요.'],
+    howLink: '무엇이 설치되고 어떻게 작동하나요?',
+    verify: '이렇게 되면 성공',
     trouble: '안 될 때',
-    shot: '스크린샷 자리',
     done: '이 단계를 마쳤어요',
-    download: '로컬 서버 내려받기 (zip)',
+    download: '설치 파일 받기 (zip)',
     check: '연결 확인',
     checking: '확인하는 중이에요. 브라우저가 접근 허용을 물으면 ‘허용’을 눌러 주세요.',
     test: '첫 인사 해보기',
     testing: 'AI가 대답을 준비하고 있어요',
     testPrompt: 'Say hello to a new English learner in one short sentence, then ask their name.',
-    testNeed: '먼저 4단계에서 연결을 확인해 주세요.',
+    testNeed: '먼저 2단계에서 연결을 확인해 주세요.',
     testOk: '대화 준비가 끝났어요! 이제 역할극을 시작해 보세요.',
     goTalk: '역할극 하러 가기',
     items: [
       {
-        id: 'python', title: 'Python 3.11 설치하기',
-        body: ['로컬 서버를 움직이는 프로그램이에요. 공식 사이트에서 Python 3.11의 Windows installer (64-bit)를 받아 실행하세요.', '설치 첫 화면 아래쪽의 “Add python.exe to PATH”를 꼭 체크하세요. 이걸 빠뜨리는 일이 가장 많아요.'],
-        link: { label: 'Python 공식 내려받기', url: 'https://www.python.org/downloads/windows/' },
-        commands: ['py -3.11 --version'],
-        verify: '시작 메뉴에서 ‘명령 프롬프트’를 열고 위 명령을 붙여 넣으세요. Python 3.11로 시작하는 글자가 나오면 성공이에요.',
-        trouble: '아무것도 나오지 않으면 설치 파일을 다시 실행해 PATH를 체크하세요. 최신 3.11 버전에 설치 파일이 없다면 목록에서 installer가 있는 3.11 버전을 찾아 받으세요.',
-        shot: 'Python 설치 첫 화면에서 PATH를 체크하는 곳',
-      },
-      {
-        id: 'ollama', title: 'Ollama와 대화 모델 설치하기',
-        body: ['Ollama는 AI 모델을 내 PC에서 돌려 주는 무료 프로그램이에요. 설치한 뒤 명령 프롬프트를 새로 열고 아래 명령으로 대화 모델을 받으세요.'],
-        link: { label: 'Ollama 공식 내려받기', url: 'https://ollama.com/download' },
-        commands: ['ollama pull {chatModel}', 'ollama list'],
-        verify: '두 번째 명령을 넣었을 때 {chatModel}가 목록에 보이면 성공이에요.',
-        trouble: '‘ollama를 찾을 수 없다’고 나오면 명령 프롬프트를 닫고 새로 열어 보세요. 그래도 안 되면 PC를 다시 시작하세요.',
-        shot: 'ollama list 결과에 모델이 보이는 화면',
-      },
-      {
-        id: 'server', title: '로컬 서버 내려받고 설치하기',
-        body: ['아래 버튼으로 zip 파일을 받아 압축을 푸세요. 문서 폴더처럼 찾기 쉬운 곳이 좋아요.', '폴더 안의 install.bat을 더블클릭하면 필요한 것이 자동으로 설치돼요.'],
+        id: 'server', title: '받아서 더블클릭하기',
+        steps: ['아래 버튼으로 zip 파일을 받아요.', '받은 파일을 마우스 오른쪽 버튼으로 누르고 ‘압축 풀기’를 골라요.', '풀린 폴더에서 start를 더블클릭해요. start.bat으로 보일 수도 있어요.', '검은 창에서 아무 키나 누르고 기다려요. 창은 닫지 마세요.'],
         download: true,
-        verify: '검은 창에 “설치가 끝났어요!”가 나오면 성공이에요.',
-        trouble: '‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’ → ‘실행’을 눌러요. 중간에 멈추면 인터넷 연결을 확인하고 install.bat을 다시 실행하세요.',
-        shot: 'install.bat이 끝난 화면',
+        verify: '설치가 끝나면 검은 창에 “로컬 서버를 켭니다”가 나오고 이 사이트가 새로 열려요. 검은 창은 켜 둔 채로 다음 단계로 가세요.',
+        trouble: [
+          ['파란색 ‘Windows의 PC 보호’ 창이 떠요', '‘추가 정보’를 누르고 ‘실행’을 눌러요. 인터넷에서 받은 파일이라 한 번 더 묻는 거예요.'],
+          ['‘압축을 먼저 풀어 주세요’라고 나와요', 'zip을 연 상태에서 바로 실행한 거예요. 압축을 푼 폴더 안의 start를 실행하세요.'],
+          ['중간에 멈췄어요', 'start를 다시 더블클릭하세요. 이미 받은 것은 건너뛰고 이어서 설치해요.'],
+          ['Python이나 Ollama를 설치하지 못했다고 나와요', '이 페이지 아래의 ‘직접 설치하기’에서 그 프로그램만 설치하고 다시 실행하세요.'],
+        ],
       },
       {
-        id: 'connect', title: '서버 켜고 연결하기',
-        body: ['start.bat을 더블클릭하세요. 처음에는 음성 모델을 내려받느라 몇 분 걸려요. 창은 닫지 말고 그대로 두세요.', '그다음 아래 ‘연결 확인’을 누르세요. 브라우저가 내 기기나 로컬 네트워크 접근을 물으면 ‘허용’을 눌러야 해요.'],
+        id: 'connect', title: '사이트와 연결하기',
+        steps: ['아래 ‘연결 확인’을 눌러요.', '브라우저가 내 기기나 로컬 네트워크 접근을 물으면 ‘허용’을 눌러요.'],
         connect: true,
-        verify: '세 모델이 모두 ‘준비됨’이면 성공이에요. 페이지 위쪽에도 ‘로컬 AI 연결됨’이라고 떠요.',
-        trouble: 'start.bat 창이 켜져 있는지, Chrome이나 Edge로 열었는지 확인하세요. 접근을 거절했다면 주소창 왼쪽 아이콘에서 허용으로 바꿔요.',
-        shot: 'start.bat 창과 브라우저 허용 창',
+        verify: '듣기, 대화, 목소리가 모두 ‘준비됨’으로 나와요.',
+        trouble: [
+          ['연결할 수 없다고 나와요', '검은 창이 켜져 있는지 확인하세요. 닫았다면 start를 다시 더블클릭해요.'],
+          ['‘허용’ 대신 ‘차단’을 눌렀어요', '주소창 왼쪽 아이콘을 눌러 접근을 허용으로 바꾸고 새로고침해요.'],
+          ['‘불러오는 중’이 오래 가요', '처음 켤 때는 음성 AI를 내려받아요. 몇 분 기다리면 저절로 바뀌어요.'],
+          ['대화만 ‘문제가 있어요’로 나와요', '시작 메뉴에서 Ollama를 찾아 실행해요.'],
+        ],
       },
       {
-        id: 'first-chat', title: '첫 대화 해보기',
-        body: ['버튼을 누르면 AI가 영어로 인사해요. 목소리까지 들리면 모든 준비가 끝난 거예요.'],
+        id: 'first-chat', title: '첫 인사 나누기',
+        steps: ['아래 버튼을 눌러 AI의 영어 인사를 들어요.'],
         test: true,
-        verify: '영어 인사가 글자로 나오고 소리로 들리면 성공이에요.',
-        trouble: '첫 대답은 모델을 불러오느라 오래 걸릴 수 있어요. 오류가 나오면 2단계의 모델을 받았는지 확인하세요.',
-        shot: 'AI의 첫 인사가 나온 화면',
+        verify: '영어 인사가 글자와 소리로 나와요.',
+        trouble: [['대답이 늦어요', '첫 대답은 AI를 불러오느라 오래 걸릴 수 있어요. 두 번째부터 빨라져요.']],
       },
     ] as SetupItem[],
+    next: '다음에 다시 쓸 때는',
+    nextDesc: 'start만 더블클릭하면 돼요. 연습이 끝나면 검은 창을 닫으세요.',
+    manual: '직접 설치하기',
+    manualDesc: '자동 설치가 안 될 때만 보세요. 실패한 것만 설치하고 start를 다시 더블클릭하면 돼요.',
+    manualItems: [
+      { title: 'Python', body: '아래 페이지에서 Windows installer (64-bit)를 받아 실행해요. 첫 화면 아래쪽의 “Add python.exe to PATH”를 꼭 체크하세요.', link: { label: 'Python 3.11.9 내려받기 페이지', url: 'https://www.python.org/downloads/release/python-3119/' } },
+      { title: 'Ollama', body: '아래 페이지에서 Windows용을 받아 설치해요.', link: { label: 'Ollama 내려받기 페이지', url: 'https://ollama.com/download' } },
+      { title: '대화 AI', body: '시작 메뉴에서 ‘명령 프롬프트’를 열고 아래 명령을 붙여 넣어요.', command: 'ollama pull {chatModel}' },
+    ] as { title: string; body: string; link?: { label: string; url: string }; command?: string }[],
+  },
+  how: {
+    title: '로컬 AI는 이렇게 작동해요',
+    lead: '귀, 머리, 입 역할을 하는 AI 셋이 차례로 일해요. 셋 다 내 PC 안에서 돌아가요.',
+    flow: '내가 한마디 하면 생기는 일',
+    flowSub: '“I very like your research.”라고 말했을 때를 따라가 볼게요.',
+    sound: '소리',
+    textForm: '글자',
+    flowItems: [
+      { who: 'me', part: '나', act: '영어로 말해요', form: 'sound', data: '' },
+      { who: 'ai', part: '귀', model: 'stt', act: '소리를 글자로 받아써요', form: 'text', data: 'I very like your research.' },
+      { who: 'ai', part: '머리', model: 'chat', act: '글자를 읽고 할 말을 지어요', form: 'text', data: 'Oh, thank you! Which part did you like?' },
+      { who: 'ai', part: '입', model: 'tts', act: '글자를 소리 내어 읽어요', form: 'sound', data: '' },
+      { who: 'me', part: '나', act: '듣고 다시 말해요', form: 'sound', data: '' },
+    ] as FlowItem[],
+    flowNote: '대화가 끝나면 머리 역할의 AI가 내 말만 다시 읽고 피드백을 써요. “I very like”를 “I really like”로 고쳐 주는 것도 이때예요.',
+    each: '세 AI를 하나씩 보면',
+    labels: { how: '어떻게 하나요?', use: '영어 연습에서는', limit: '이건 못해요', where: '도는 곳', size: '크기', license: '라이선스' },
+    models: {
+      stt: {
+        part: '귀',
+        how: '말소리를 짧은 조각으로 나눠 소리의 높낮이와 세기를 그림처럼 바꿔요. 그 모양을 보고 어떤 단어일 가능성이 큰지 차례로 맞혀요. 사람이 말한 소리와 받아쓴 글을 아주 많이 보고 배운 덕분이에요.',
+        use: '내 말을 받아써서 원문과 비교하고, 대화 AI에게 글자로 넘겨줘요.',
+        limit: '맞혀 쓰는 방식이라 틀릴 수 있어요. 발음이 어색해도 문맥으로 알아서 고쳐 쓸 때가 있어서, 받아쓰기가 맞았다고 발음까지 좋다는 뜻은 아니에요.',
+      },
+      chat: {
+        part: '머리',
+        how: '지금까지의 대화를 읽고 다음에 올 말을 조금씩 이어서 써요. 엄청나게 많은 글을 읽고 배운 언어 모델이에요. 이 사이트는 대화를 시작할 때 “호텔 직원 역할을 하고, 초급 수준의 쉬운 말로 짧게 물어보라”처럼 할 일을 적어 줘요.',
+        use: '역할극 상대가 되고, 끝나면 잘한 점과 고칠 점을 정리해요.',
+        limit: '내 목소리는 듣지 못하고 받아쓴 글자만 봐요. 문법 설명이 틀릴 때도 있어요. 전에 나눈 대화를 기억하거나 나에게서 새로 배우지도 않아요.',
+      },
+      tts: {
+        part: '입',
+        how: '문장을 먼저 발음 기호로 바꿔요. 그다음 어디를 길게, 높게 읽을지 정해서 사람 목소리 같은 소리를 만들어요.',
+        use: '모델 문장과 AI의 대답을 읽어 줘요. 목소리는 연습실 설정에서 네 가지 중에 고를 수 있어요.',
+        limit: '글을 읽을 뿐 뜻을 이해하지는 못해요. 드문 이름이나 줄임말은 이상하게 읽을 수 있어요.',
+      },
+    },
+    why: '왜 AI를 셋으로 나눴나요?',
+    whyItems: [
+      ['보통 PC에서도 돌아가게 하려고요', '귀와 입은 작아서 CPU로 충분해요. 가장 큰 머리만 그래픽카드를 써서 8GB 그래픽카드를 기준으로 구성했어요.'],
+      ['글자가 남아야 배울 수 있어요', '내 말이 글자로 남으니 원문과 비교하고, 고칠 곳을 짚고, 나중에 다시 볼 수 있어요.'],
+      ['대신 잃는 것도 있어요', '차례를 기다려야 해서 사람보다 대답이 늦어요. 글자로 바꾸는 순간 억양과 발음 정보가 사라져서, 이 사이트는 발음 점수를 매기지 않아요.'],
+    ],
+    installed: '내 PC에 설치되는 것',
+    installedSub: '설치 파일이 없는 것만 골라서 넣어요.',
+    installedHead: ['이름', '하는 일', '저장되는 곳'],
+    installedRows: [
+      ['{stt}', '듣기 AI', '{hf}'],
+      ['{chat}', '대화 AI', '{ollama}'],
+      ['{tts}', '목소리 AI', '{hf}'],
+      ['Ollama', '대화 AI를 켜고 끄는 프로그램', 'Windows에 설치된 앱'],
+      ['로컬 서버', '사이트와 세 AI 사이를 잇는 다리. 검은 창이 바로 이거예요.', '압축을 푼 폴더'],
+      ['Python', '로컬 서버를 움직이는 프로그램', 'Windows에 설치된 앱'],
+    ],
+    folderNote: '%USERPROFILE%는 내 사용자 폴더(C:\\Users\\내이름)예요.',
+    remove: '지우고 싶을 때',
+    removeDesc: 'Windows 설정의 ‘설치된 앱’에서 Ollama와 Python을 제거하고, 압축을 푼 폴더와 표에 있는 두 폴더를 지우면 돼요. 다른 AI 프로그램도 이 폴더를 함께 쓸 수 있으니 그런 프로그램이 있다면 남겨 두세요.',
+    privacy: '인터넷은 언제 쓰나요?',
+    privacyDesc: '처음에 프로그램과 AI를 내려받을 때 써요. 연습할 때 내 목소리와 대화는 PC 밖으로 나가지 않아요. 로컬 서버는 받아쓰기가 끝나면 녹음 파일을 바로 지워요.',
+    light: '설치하지 않은 가벼운 모드는요?',
+    lightDesc: '작은 귀와 입을 브라우저 안에서 돌려요. 머리는 브라우저에 넣기에 너무 커서, 역할극과 AI 피드백은 설치해야 쓸 수 있어요.',
+    stepsTitle: '여섯 단계에서 누가 일하나요?',
+    stepsHead: ['단계', '일하는 AI'],
+    parts: { stt: '귀', chat: '머리', tts: '입' },
+    stepsNote: '6단계에서는 받아쓰기만 도와줘요. 할 말은 온전히 내가 만들어요.',
+    goSetup: '설치하러 가기',
+    goPractice: '설치 없이 먼저 해보기',
+    guideDesc: '무엇이 설치되고 어떻게 영어로 대화하는지 그림으로 설명해요.',
   },
   connection: {
     connected: '로컬 AI 연결됨',
@@ -236,13 +304,13 @@ export const ko = {
     check: '로컬 AI 확인 필요',
     title: '연결 상태',
     lightDesc: '설치 없이 브라우저 안의 AI로 연습하고 있어요.',
-    lost: '로컬 서버에 연결할 수 없어요. start.bat 창이 켜져 있는지 확인하세요.',
+    lost: '로컬 서버에 연결할 수 없어요. 검은 창(start.bat)이 켜져 있는지 확인하세요.',
     unsupported: '이 브라우저에서는 로컬 AI에 연결할 수 없을 수 있어요. Chrome 또는 Edge를 사용해 주세요.',
     models: { stt: '듣기 (Whisper)', chat: '대화 (Qwen)', tts: '목소리 (Kokoro)' },
     states: { ready: '준비됨', loading: '불러오는 중', error: '문제가 있어요', missing: '모델이 없어요' },
-    detail: { 'ollama-not-running': 'Ollama가 꺼져 있어요. Ollama를 실행해 주세요.', 'model-not-pulled': '설치 마법사 2단계의 명령으로 모델을 받아 주세요.' } as Record<string, string>,
+    detail: { 'ollama-not-running': 'Ollama가 꺼져 있어요. Ollama를 실행해 주세요.', 'model-not-pulled': '압축을 푼 폴더의 install을 더블클릭하면 대화 AI를 받아요.' } as Record<string, string>,
     retry: '다시 확인',
-    setup: '설치 마법사 열기',
+    setup: '설치 화면 열기',
     disconnect: '가벼운 모드로 바꾸기',
   },
   models: {
@@ -566,8 +634,9 @@ export const ko = {
     ok: '알겠어요, 시작할게요',
     pages: {
       home: { title: '홈 사용법', steps: ['‘나는 어떤 사람인가요?’에서 하나를 골라요.', '잘 모르겠으면 ‘오늘의 10분 루틴’을 위에서부터 따라 해요.', '언제든 이 버튼을 누르면 지금 화면의 설명이 나와요.'] },
-      guide: { title: '시작 가이드 사용법', steps: ['그래픽카드를 골라요.', '초록·노랑·빨강 결과를 보고 모드를 정해요.', '가벼운 모드는 바로 시작하고, 로컬 AI 모드는 설치 마법사로 가요.'] },
-      setup: { title: '설치 마법사 사용법', steps: ['위에서부터 한 단계씩 따라 해요.', '명령은 ‘복사’를 눌러 명령 프롬프트에 붙여 넣어요.', '끝난 단계는 체크해요. 다음에 와도 그대로 남아 있어요.'] },
+      guide: { title: '시작 가이드 사용법', steps: ['그래픽카드를 골라요.', '초록·노랑·빨강 결과를 보고 모드를 정해요.', '가벼운 모드는 바로 시작하고, 로컬 AI 모드는 설치 화면로 가요.'] },
+      setup: { title: '설치 화면 사용법', steps: ['위에서부터 한 단계씩 따라 해요.', '막히면 그 단계의 ‘안 될 때’를 열어 봐요.', '끝난 단계는 체크해요. 다음에 와도 그대로 남아 있어요.'] },
+      how: { title: 'AI 원리 읽는 법', steps: ['맨 위 그림으로 전체 흐름을 먼저 봐요.', '궁금한 AI의 설명을 골라 읽어요.', '‘이건 못해요’를 알아 두면 AI의 말을 가려 들을 수 있어요.'] },
       practice: { title: '연습실 사용법', steps: ['내 수준과 힌트 단계를 먼저 정해요.', '①부터 ⑥까지 차례로 해요.', '시간이 없으면 ②와 ⑥만 해도 좋아요.'] },
       records: { title: '내 기록 사용법', steps: ['오늘 복습할 카드부터 확인해요.', '그래프는 하루가 아니라 몇 주의 흐름을 봐요.', '브라우저 데이터를 지우면 기록도 사라지니 가끔 내보내 두세요.'] },
       tips: { title: '공부법 사용법', steps: ['궁금한 글을 하나 골라 읽어요.', '글 끝의 버튼으로 바로 연습해 봐요.'] },
@@ -581,15 +650,21 @@ export const ko = {
 export interface SetupItem {
   id: string
   title: string
-  body: string[]
-  link?: { label: string; url: string }
-  commands?: string[]
+  steps: string[]
   download?: boolean
   connect?: boolean
   test?: boolean
   verify: string
-  trouble: string
-  shot: string
-  /** public/setup/에 넣은 화면 사진의 주소. 예: '/setup/python.webp' */
-  shotSrc?: string
+  /** [증상, 해결 방법] */
+  trouble: [string, string][]
+  /** public/setup/에 넣은 화면 사진의 주소와 설명. 예: { src: '/setup/start.webp', alt: 'start 파일 위치' } */
+  shot?: { src: string; alt: string }
+}
+export interface FlowItem {
+  who: 'me' | 'ai'
+  part: string
+  model?: 'stt' | 'chat' | 'tts'
+  act: string
+  form: 'sound' | 'text'
+  data: string
 }

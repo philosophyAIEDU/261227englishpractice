@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { CircleAlert, CircleCheck, Download, Image, LoaderCircle, PlugZap } from 'lucide-react'
+import { CircleAlert, CircleCheck, Download, LoaderCircle, PlugZap } from 'lucide-react'
 import { useConnection } from '../ai/connection'
 import { localProvider } from '../ai/providers/local'
 import { AiError } from '../ai/providers/types'
 import { useSpeaker } from '../ai/tts'
 import { CheckRow, useChecklist } from '../components/Checklist'
 import { ModelStates } from '../components/ConnectionBadge'
-import { Button, CopyCommand, External, LinkButton, Note, PageHeader } from '../components/ui'
+import { Button, CopyCommand, External, LinkButton, MoreLink, Note, PageHeader, Section } from '../components/ui'
 import { LOCAL_MODELS } from '../config/models'
 import { LOCAL_SERVER_ZIP } from '../config/site'
 import { ko, type SetupItem } from '../i18n/ko'
@@ -98,10 +98,20 @@ export function Setup() {
   const idOf = (i: SetupItem) => `setup-${i.id}`
   const count = t.items.filter((i) => done.has(idOf(i))).length
   return (
-    <>
+    <div className="mx-auto max-w-3xl">
       <PageHeader title={t.title} lead={t.lead}>
-        <p className="mt-4 text-soft">{t.windows}</p>
-        <div className="mt-4 max-w-md">
+        <div className="mt-2">
+          <MoreLink to="/how">{t.howLink}</MoreLink>
+        </div>
+        <section className="mt-4 border-l-4 border-gold pl-5">
+          <h2 className="text-lg">{t.before}</h2>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {t.beforeItems.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </section>
+        <div className="mt-6">
           <p className="font-semibold" aria-live="polite">
             {t.progress(count, t.items.length)}
           </p>
@@ -119,59 +129,67 @@ export function Setup() {
       )}
       <ol className="space-y-5">
         {t.items.map((item, n) => (
-          <li key={item.id} className="card p-5 sm:p-7">
-            <h2 className="text-xl">
+          <li key={item.id} className="card space-y-5 p-5 sm:p-7">
+            <h2 className="text-2xl">
               {n + 1}. {item.title}
             </h2>
-            <div className="mt-3 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-              <div className="min-w-0 space-y-4">
-                {item.body.map((b) => (
-                  <p key={b}>{fill(b)}</p>
+            <ol className="list-decimal space-y-2 pl-6 text-lg">
+              {item.steps.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ol>
+            {item.download && (
+              <a href={LOCAL_SERVER_ZIP} download className="inline-flex min-h-14 items-center gap-2 rounded-xl bg-gold-bright px-6 py-2 text-lg font-semibold hover:bg-[#e3aa18]">
+                <Download size={22} aria-hidden />
+                {t.download}
+              </a>
+            )}
+            {item.connect && <ConnectCheck onOk={() => void toggle(idOf(item), true)} />}
+            {item.test && <FirstChat onOk={() => void toggle(idOf(item), true)} />}
+            {item.shot && <img src={item.shot.src} alt={item.shot.alt} loading="lazy" className="w-full rounded-xl border border-line" />}
+            <p>
+              <b>{t.verify}</b>
+              <br />
+              {item.verify}
+            </p>
+            <details className="rounded-xl border border-line px-4 py-2">
+              <summary className="min-h-11 content-center font-semibold">{t.trouble}</summary>
+              <dl className="space-y-3 py-2">
+                {item.trouble.map(([problem, fix]) => (
+                  <div key={problem}>
+                    <dt className="font-semibold">{problem}</dt>
+                    <dd>{fix}</dd>
+                  </div>
                 ))}
-                {item.link && (
-                  <External href={item.link.url} button>
-                    {item.link.label}
-                  </External>
-                )}
-                {item.commands?.map((c) => <CopyCommand key={c} command={fill(c)} />)}
-                {item.download && (
-                  <a href={LOCAL_SERVER_ZIP} download className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-gold-bright px-5 py-2 font-semibold hover:bg-[#e3aa18]">
-                    <Download size={20} aria-hidden />
-                    {t.download}
-                  </a>
-                )}
-                {item.connect && <ConnectCheck onOk={() => void toggle(idOf(item), true)} />}
-                {item.test && <FirstChat onOk={() => void toggle(idOf(item), true)} />}
-                <p>
-                  <b>{t.verify}</b>
-                  <br />
-                  {fill(item.verify)}
-                </p>
-                <details className="rounded-xl border border-line px-4 py-2">
-                  <summary className="min-h-11 content-center font-semibold">{t.trouble}</summary>
-                  <p className="pb-2">{item.trouble}</p>
-                </details>
-              </div>
-              {/* 운영자가 실제 화면을 찍어 넣을 자리 */}
-              {item.shotSrc ? (
-                <img src={item.shotSrc} alt={item.shot} loading="lazy" className="w-full self-start rounded-xl border border-line" />
-              ) : (
-                <figure className="grid min-h-40 content-center justify-items-center gap-2 self-start rounded-xl border-2 border-dashed border-line p-4 text-center text-[0.95rem] text-soft">
-                  <Image size={28} aria-hidden />
-                  <figcaption>
-                    {t.shot}
-                    <br />
-                    {item.shot}
-                  </figcaption>
-                </figure>
-              )}
-            </div>
-            <div className="mt-4 border-t border-line pt-3">
+              </dl>
+            </details>
+            <div className="border-t border-line pt-3">
               <CheckRow id={idOf(item)} text={t.done} done={done.has(idOf(item))} toggle={toggle} />
             </div>
           </li>
         ))}
       </ol>
-    </>
+      <Section title={t.next}>
+        <p className="text-lg">{t.nextDesc}</p>
+      </Section>
+      <details className="card mt-10 px-5 py-3 sm:px-7">
+        <summary className="min-h-11 content-center text-lg font-bold">{t.manual}</summary>
+        <p className="mt-1">{t.manualDesc}</p>
+        <ol className="divide-y divide-line">
+          {t.manualItems.map((m) => (
+            <li key={m.title} className="space-y-3 py-5">
+              <h3 className="text-lg">{m.title}</h3>
+              <p>{m.body}</p>
+              {m.link && (
+                <External href={m.link.url} button>
+                  {m.link.label}
+                </External>
+              )}
+              {m.command && <CopyCommand command={fill(m.command)} />}
+            </li>
+          ))}
+        </ol>
+      </details>
+    </div>
   )
 }

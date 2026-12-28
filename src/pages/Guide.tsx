@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Check, CircleAlert, CircleCheck, CircleX, Mic } from 'lucide-react'
-import { Button, Choice, LinkButton, PageHeader, Section, Table } from '../components/ui'
+import { Button, Choice, LinkButton, MoreLink, PageHeader, Section, Table } from '../components/ui'
 import { ko } from '../i18n/ko'
 import { isChromium, isMobile, judgeLightMode, judgeLocalMode, type GpuChoice, type MicState, type Verdict } from '../lib/pcCheck'
 
@@ -109,6 +109,9 @@ export function Guide() {
           ))}
         </div>
       </Section>
+      <p className="mt-5">
+        {ko.how.guideDesc} <MoreLink to="/how">{ko.how.title}</MoreLink>
+      </p>
       <Section title={t.check} sub={t.checkSub}>
         <PcCheck />
       </Section>

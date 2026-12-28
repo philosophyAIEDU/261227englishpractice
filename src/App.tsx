@@ -8,6 +8,7 @@ import { Cost } from './pages/Cost'
 import { Faq } from './pages/Faq'
 import { Guide } from './pages/Guide'
 import { Home } from './pages/Home'
+import { How } from './pages/How'
 import { Lab } from './pages/Lab'
 import { Licenses } from './pages/Licenses'
 import { NotFound } from './pages/NotFound'
@@ -52,6 +53,7 @@ export function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="guide" element={<Guide />} />
+            <Route path="how" element={<How />} />
             <Route path="setup" element={<Setup />} />
             <Route path="practice">
               <Route index element={<PracticeHub />} />

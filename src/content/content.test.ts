@@ -4,7 +4,7 @@ import { challenges, faq, series, shadowing, situations, tips } from '.'
 import { checkContent, validateAllContent } from './validate'
 
 const routes = new Set([
-  '/', '/guide', '/setup', '/practice', '/records', '/records/cards', '/records/compare', '/records/data', '/tips', '/series', '/faq', '/cost', '/licenses', '/lab',
+  '/', '/guide', '/how', '/setup', '/practice', '/records', '/records/cards', '/records/compare', '/records/data', '/tips', '/series', '/faq', '/cost', '/licenses', '/lab',
   ...STEPS.map((s) => s.to), ...tips.map((t) => `/tips/${t.slug}`), ...series.map((e) => `/series/${e.episode}`),
 ])
 

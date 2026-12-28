@@ -50,10 +50,10 @@
 
 ## 설치 화면 사진
 
-사진을 `public/setup/`에 넣고, `src/i18n/ko.ts`에서 해당 설치 단계의 `shot:` 아래에 한 줄을 더합니다.
+사진을 `public/setup/`에 넣고, `src/i18n/ko.ts`에서 해당 설치 단계의 `trouble:` 아래에 한 줄을 더합니다.
 
 ```ts
-shotSrc: '/setup/python.webp',
+shot: { src: '/setup/start.webp', alt: '압축을 푼 폴더에서 start 파일이 있는 곳' },
 ```
 
 ## 공부법과 FAQ: `study-tips.json`, `faq.json`

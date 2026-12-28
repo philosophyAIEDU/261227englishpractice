@@ -2,7 +2,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'n
 import { join, relative } from 'node:path'
 import { zipSync } from 'fflate'
 
-const SKIP = new Set(['.venv', '__pycache__', '.pytest_cache', 'tests', 'app'])
+const SKIP = new Set(['.venv', '__pycache__', '.pytest_cache', 'tests', 'app', 'pytest.ini', 'requirements-dev.txt'])
 
 function collect(dir: string, root: string, out: Record<string, Uint8Array>) {
   for (const name of readdirSync(dir)) {
@@ -15,7 +15,8 @@ function collect(dir: string, root: string, out: Record<string, Uint8Array>) {
     let data = readFileSync(path)
     // Windows cmd는 LF 줄바꿈 배치 파일을 잘못 읽을 수 있어 반드시 CRLF로 넣는다.
     if (name.endsWith('.bat')) data = Buffer.from(data.toString('utf8').replace(/\r?\n/g, '\r\n'))
-    out[`ai-wings-local-server/${relative(root, path).replaceAll('\\', '/')}`] = new Uint8Array(data)
+    // Windows는 zip 이름으로 폴더를 만들며 푼다. 안에 폴더를 또 넣으면 같은 이름이 겹쳐 헷갈린다.
+    out[relative(root, path).replaceAll('\\', '/')] = new Uint8Array(data)
   }
 }
 

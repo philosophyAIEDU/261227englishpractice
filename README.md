@@ -29,7 +29,7 @@ AI가 대신 말해 주지 않는 영어 말하기 연습실입니다. 내가 �
 
 ## 2. 로컬 서버 파일(zip) 나눠 주기
 
-따로 할 일은 없습니다. 사이트를 배포할 때마다 `local-server/` 폴더가 zip으로 묶여 `/downloads/ai-wings-local-server.zip`에 올라가고, 설치 마법사의 내려받기 버튼이 이 파일을 가리킵니다.
+따로 할 일은 없습니다. 사이트를 배포할 때마다 `local-server/` 폴더가 zip으로 묶여 `/downloads/ai-wings-local-server.zip`에 올라가고, 설치 화면의 내려받기 버튼이 이 파일을 가리킵니다.
 
 GitHub Releases로도 나눠 주고 싶다면:
 1. 배포된 사이트에서 zip을 내려받습니다.

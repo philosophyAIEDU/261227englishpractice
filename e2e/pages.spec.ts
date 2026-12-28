@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 const PATHS = [
-  '/', '/guide', '/setup', '/practice', '/practice/listen', '/practice/shadow', '/practice/make', '/practice/talk', '/practice/feedback', '/practice/again',
+  '/', '/guide', '/how', '/setup', '/practice', '/practice/listen', '/practice/shadow', '/practice/make', '/practice/talk', '/practice/feedback', '/practice/again',
   '/records', '/records/cards', '/records/compare', '/records/data', '/tips', '/tips/reading-growth', '/series', '/series/1', '/faq', '/cost', '/licenses', '/lab', '/no-such-page',
 ]
 

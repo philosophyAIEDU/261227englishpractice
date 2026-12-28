@@ -40,6 +40,9 @@ export const LOCAL_MODELS = {
   },
 } satisfies Record<string, ModelInfo>
 
+/** Windows에서 모델 파일이 저장되는 기본 폴더 */
+export const MODEL_FOLDERS = { huggingface: '%USERPROFILE%\\.cache\\huggingface', ollama: '%USERPROFILE%\\.ollama' } as const
+
 export const BROWSER_STT = {
   id: 'onnx-community/whisper-base.en',
   name: 'Whisper base.en (브라우저용)',
